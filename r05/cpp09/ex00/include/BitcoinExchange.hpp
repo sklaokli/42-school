@@ -16,7 +16,6 @@
 #include <exception>
 #include <map>
 #include <string>
-#include <vector>
 
 class BitcoinExchange {
 public:
@@ -46,7 +45,8 @@ private:
 	static bool isValidDate(const std::string&);
 	static double parseValue(const std::string&, bool);
 	static std::string trimWhitespace(const std::string& str);
-	static std::vector<std::string> splitTokens(const std::string&, char);
+	static bool splitTokens(
+	    const std::string&, char, std::string&, std::string&);
 	static int extractDigits(const std::string&);
 	static std::string getPresentDateString();
 

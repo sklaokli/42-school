@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 16:52:42 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/06/12 15:18:08 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/11/07 16:30:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,18 @@ public:
 
 	void parseArguments(int, char**);
 	void execute();
-	void print();
+	void printBefore() const;
+	void printAfter() const;
 
 private:
 	static bool isPositiveInteger(const std::string&);
 
-	template <typename Iterator>
-	static void fordJohnsonSort(Iterator, Iterator);
+	static void sortVector(std::vector<int>&);
+	static void sortDeque(std::deque<int>&);
 
+	std::vector<int> _rawInput;
 	std::vector<int> _vector;
 	std::deque<int> _deque;
 };
-
-#include "PmergeMe.tpp"
 
 #endif

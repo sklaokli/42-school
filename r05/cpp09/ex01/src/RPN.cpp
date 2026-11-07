@@ -22,23 +22,23 @@
 /* ************************************************************************** */
 
 const char* RPN::InsufficientTokensException::what() const throw() {
-	return "Error: insufficient tokens";
+	return "Error";
 }
 
 const char* RPN::InvalidTokenException::what() const throw() {
-	return "Error: invalid token detected";
+	return "Error";
 }
 
 const char* RPN::DivisionByZeroException::what() const throw() {
-	return "Error: division by zero is forbidden";
+	return "Error";
 }
 
 const char* RPN::MalformedExpressionException::what() const throw() {
-	return "Error: too many operands left over";
+	return "Error";
 }
 
 const char* RPN::EmptyExpressionException::what() const throw() {
-	return "Error: empty expression";
+	return "Error";
 }
 
 /* ************************************************************************** */

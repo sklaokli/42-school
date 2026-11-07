@@ -81,9 +81,9 @@ void BitcoinExchange::loadDatabase(const std::string& path) {
 	}
 
 	std::string date;
+	std::string rateStr;
 	double exchangeRate;
 	std::string line;
-	std::vector<std::string> tokens;
 	bool is_header = true;
 
 	while (std::getline(dbFile, line)) {
@@ -97,16 +97,14 @@ void BitcoinExchange::loadDatabase(const std::string& path) {
 			is_header = false;
 			continue;
 		}
-		tokens = splitTokens(line, ',');
-		if (tokens.size() != 2) {
+		if (!splitTokens(line, ',', date, rateStr)) {
 			std::cerr << "Error: bad input => " << line << std::endl;
 			continue;
 		}
-		date = tokens[0];
 		if (!isValidDate(date)) {
 			continue;
 		}
-		exchangeRate = parseValue(tokens[1], true);
+		exchangeRate = parseValue(rateStr, true);
 		if (exchangeRate == -1.0) {
 			continue;
 		}
@@ -133,10 +131,10 @@ void BitcoinExchange::processInput(const std::string& path) {
 	}
 
 	std::string date;
+	std::string valStr;
 	double value;
 	double amount;
 	std::string line;
-	std::vector<std::string> tokens;
 	bool is_header = true;
 
 	while (std::getline(inputFile, line)) {
@@ -150,16 +148,14 @@ void BitcoinExchange::processInput(const std::string& path) {
 			is_header = false;
 			continue;
 		}
-		tokens = splitTokens(line, '|');
-		if (tokens.size() != 2) {
+		if (!splitTokens(line, '|', date, valStr)) {
 			std::cerr << "Error: bad input => " << line << std::endl;
 			continue;
 		}
-		date = tokens[0];
 		if (!isValidDate(date)) {
 			continue;
 		}
-		value = parseValue(tokens[1], false);
+		value = parseValue(valStr, false);
 		if (value == -1.0) {
 			continue;
 		}
@@ -320,20 +316,17 @@ std::string BitcoinExchange::trimWhitespace(const std::string& str) {
 	return str.substr(first, (last - first + 1));
 }
 
-std::vector<std::string> BitcoinExchange::splitTokens(
-    const std::string& str, char delimiter) {
-	std::vector<std::string> tokens;
-	std::stringstream ss(str);
-	std::string token;
-
-	while (std::getline(ss, token, delimiter)) {
-		tokens.push_back(token);
+bool BitcoinExchange::splitTokens(
+    const std::string& str, char delimiter, std::string& first,
+    std::string& second) {
+	std::string::size_type pos = str.find(delimiter);
+	if (pos == std::string::npos ||
+	    str.find(delimiter, pos + 1) != std::string::npos) {
+		return false;
 	}
-	for (std::vector<std::string>::iterator it = tokens.begin();
-	     it != tokens.end(); ++it) {
-		*it = trimWhitespace(*it);
-	}
-	return tokens;
+	first = trimWhitespace(str.substr(0, pos));
+	second = trimWhitespace(str.substr(pos + 1));
+	return true;
 }
 
 std::string BitcoinExchange::getPresentDateString() {
