@@ -17,5 +17,6 @@ btc
 *.csv
 *.txt
 *.md
+*.html
 RPN
 PmergeMe

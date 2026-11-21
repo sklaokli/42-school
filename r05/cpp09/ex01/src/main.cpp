@@ -6,27 +6,27 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 04:15:32 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/05/23 09:50:50 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/11/13 21:50:19 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "RPN.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <string>
-#include "RPN.hpp"
 
 int main(int argc, char** argv) {
 	if (argc != 2) {
 		std::cerr << "Error" << std::endl;
-		return EXIT_FAILURE;
+		return 1;
 	}
 
 	try {
 		RPN::calculate(argv[1]);
 	} catch (const std::exception& e) {
 		std::cerr << e.what() << std::endl;
-		return EXIT_FAILURE;
+		return 1;
 	}
 
-	return EXIT_SUCCESS;
+	return 0;
 }

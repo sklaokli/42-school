@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 16:53:46 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/11/07 16:30:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/11/21 21:27:56 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,12 @@
 #include <iomanip>
 #include <utility>
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                          ORTHODOX CANONICAL FORMS                          */
-/*                                                                            */
-/* ************************************************************************** */
-
 PmergeMe::PmergeMe() {}
 
 PmergeMe::PmergeMe(const PmergeMe& other)
-    : _rawInput(other._rawInput), _vector(other._vector), _deque(other._deque) {}
+    : _rawInput(other._rawInput)
+    , _vector(other._vector)
+    , _deque(other._deque) {}
 
 PmergeMe& PmergeMe::operator=(const PmergeMe& other) {
 	if (this != &other) {
@@ -39,21 +35,9 @@ PmergeMe& PmergeMe::operator=(const PmergeMe& other) {
 
 PmergeMe::~PmergeMe() {}
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                                 EXCEPTIONS                                 */
-/*                                                                            */
-/* ************************************************************************** */
-
 const char* PmergeMe::InvalidInputException::what() const throw() {
 	return "Error";
 }
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                           PRIVATE STATIC UTILITIES                         */
-/*                                                                            */
-/* ************************************************************************** */
 
 bool PmergeMe::isPositiveInteger(const std::string& str) {
 	if (str.empty()) return false;
@@ -66,7 +50,8 @@ bool PmergeMe::isPositiveInteger(const std::string& str) {
 	return true;
 }
 
-static size_t binarySearchVector(const std::vector<int>& arr, int target, size_t high) {
+static size_t binarySearchVector(
+    const std::vector<int>& arr, int target, size_t high) {
 	size_t low = 0;
 	while (low < high) {
 		size_t mid = low + (high - low) / 2;
@@ -93,7 +78,8 @@ static std::vector<size_t> buildJacobsthalVector(size_t limit) {
 	return jacob;
 }
 
-static size_t binarySearchDeque(const std::deque<int>& arr, int target, size_t high) {
+static size_t binarySearchDeque(
+    const std::deque<int>& arr, int target, size_t high) {
 	size_t low = 0;
 	while (low < high) {
 		size_t mid = low + (high - low) / 2;
@@ -120,12 +106,6 @@ static std::deque<size_t> buildJacobsthalDeque(size_t limit) {
 	return jacob;
 }
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                              PRIVATE METHODS                               */
-/*                                                                            */
-/* ************************************************************************** */
-
 void PmergeMe::sortVector(std::vector<int>& arr) {
 	if (arr.size() <= 1) return;
 
@@ -147,27 +127,27 @@ void PmergeMe::sortVector(std::vector<int>& arr) {
 		pairs.push_back(std::make_pair(a, b));
 	}
 
-	// Step 2: Recursively sort the larger elements
-	std::vector<int> larger;
-	larger.reserve(pairCount);
+	// Step 2: Recursively sort the leaders
+	std::vector<int> leaders;
+	leaders.reserve(pairCount);
 	for (size_t i = 0; i < pairs.size(); ++i) {
-		larger.push_back(pairs[i].first);
+		leaders.push_back(pairs[i].first);
 	}
 
-	sortVector(larger);
+	sortVector(leaders);
 
-	// Reconstruct sorted pairs based on the sorted order of larger elements
+	// Reconstruct sorted pairs based on the sorted order of leaders
 	std::vector<bool> used(pairCount, false);
-	std::vector<int> sortedLarger;
-	sortedLarger.reserve(pairCount);
-	std::vector<int> sortedSmaller;
-	sortedSmaller.reserve(pairCount);
+	std::vector<int> sortedLeaders;
+	sortedLeaders.reserve(pairCount);
+	std::vector<int> sortedPends;
+	sortedPends.reserve(pairCount);
 
-	for (size_t i = 0; i < larger.size(); ++i) {
+	for (size_t i = 0; i < leaders.size(); ++i) {
 		for (size_t j = 0; j < pairs.size(); ++j) {
-			if (!used[j] && pairs[j].first == larger[i]) {
-				sortedLarger.push_back(pairs[j].first);
-				sortedSmaller.push_back(pairs[j].second);
+			if (!used[j] && pairs[j].first == leaders[i]) {
+				sortedLeaders.push_back(pairs[j].first);
+				sortedPends.push_back(pairs[j].second);
 				used[j] = true;
 				break;
 			}
@@ -177,12 +157,13 @@ void PmergeMe::sortVector(std::vector<int>& arr) {
 	// Step 3: Initialize main chain with B_1 and all A's
 	std::vector<int> mainChain;
 	mainChain.reserve(arr.size() + (hasStraggler ? 1 : 0));
-	mainChain.push_back(sortedSmaller[0]);
-	for (size_t i = 0; i < sortedLarger.size(); ++i) {
-		mainChain.push_back(sortedLarger[i]);
+	mainChain.push_back(sortedPends[0]);
+	for (size_t i = 0; i < sortedLeaders.size(); ++i) {
+		mainChain.push_back(sortedLeaders[i]);
 	}
 
-	// Track positions of A elements in mainChain (1-based: A_1 is initially at index 1)
+	// Track positions of A elements in mainChain (1-based: A_1 is initially at
+	// index 1)
 	std::vector<size_t> a_pos(pairCount);
 	for (size_t i = 0; i < pairCount; ++i) {
 		a_pos[i] = i + 1;
@@ -197,7 +178,7 @@ void PmergeMe::sortVector(std::vector<int>& arr) {
 		size_t endGroup = (currJacob > pairCount) ? pairCount : currJacob;
 
 		for (size_t k = endGroup; k > prevJacob; --k) {
-			int target = sortedSmaller[k - 1];
+			int target = sortedPends[k - 1];
 			size_t bound = a_pos[k - 1];
 			size_t insertPos = binarySearchVector(mainChain, target, bound);
 			mainChain.insert(mainChain.begin() + insertPos, target);
@@ -214,7 +195,8 @@ void PmergeMe::sortVector(std::vector<int>& arr) {
 
 	// Step 5: Insert straggler if odd number of elements
 	if (hasStraggler) {
-		size_t insertPos = binarySearchVector(mainChain, straggler, mainChain.size());
+		size_t insertPos =
+		    binarySearchVector(mainChain, straggler, mainChain.size());
 		mainChain.insert(mainChain.begin() + insertPos, straggler);
 	}
 
@@ -241,24 +223,24 @@ void PmergeMe::sortDeque(std::deque<int>& arr) {
 		pairs.push_back(std::make_pair(a, b));
 	}
 
-	// Step 2: Recursively sort the larger elements
-	std::deque<int> larger;
+	// Step 2: Recursively sort the leaders
+	std::deque<int> leaders;
 	for (size_t i = 0; i < pairs.size(); ++i) {
-		larger.push_back(pairs[i].first);
+		leaders.push_back(pairs[i].first);
 	}
 
-	sortDeque(larger);
+	sortDeque(leaders);
 
-	// Reconstruct sorted pairs based on the sorted order of larger elements
+	// Reconstruct sorted pairs based on the sorted order of leaders
 	std::deque<bool> used(pairCount, false);
-	std::deque<int> sortedLarger;
-	std::deque<int> sortedSmaller;
+	std::deque<int> sortedLeaders;
+	std::deque<int> sortedPends;
 
-	for (size_t i = 0; i < larger.size(); ++i) {
+	for (size_t i = 0; i < leaders.size(); ++i) {
 		for (size_t j = 0; j < pairs.size(); ++j) {
-			if (!used[j] && pairs[j].first == larger[i]) {
-				sortedLarger.push_back(pairs[j].first);
-				sortedSmaller.push_back(pairs[j].second);
+			if (!used[j] && pairs[j].first == leaders[i]) {
+				sortedLeaders.push_back(pairs[j].first);
+				sortedPends.push_back(pairs[j].second);
 				used[j] = true;
 				break;
 			}
@@ -267,12 +249,13 @@ void PmergeMe::sortDeque(std::deque<int>& arr) {
 
 	// Step 3: Initialize main chain with B_1 and all A's
 	std::deque<int> mainChain;
-	mainChain.push_back(sortedSmaller[0]);
-	for (size_t i = 0; i < sortedLarger.size(); ++i) {
-		mainChain.push_back(sortedLarger[i]);
+	mainChain.push_back(sortedPends[0]);
+	for (size_t i = 0; i < sortedLeaders.size(); ++i) {
+		mainChain.push_back(sortedLeaders[i]);
 	}
 
-	// Track positions of A elements in mainChain (1-based: A_1 is initially at index 1)
+	// Track positions of A elements in mainChain (1-based: A_1 is initially at
+	// index 1)
 	std::deque<size_t> a_pos(pairCount);
 	for (size_t i = 0; i < pairCount; ++i) {
 		a_pos[i] = i + 1;
@@ -287,7 +270,7 @@ void PmergeMe::sortDeque(std::deque<int>& arr) {
 		size_t endGroup = (currJacob > pairCount) ? pairCount : currJacob;
 
 		for (size_t k = endGroup; k > prevJacob; --k) {
-			int target = sortedSmaller[k - 1];
+			int target = sortedPends[k - 1];
 			size_t bound = a_pos[k - 1];
 			size_t insertPos = binarySearchDeque(mainChain, target, bound);
 			mainChain.insert(mainChain.begin() + insertPos, target);
@@ -304,18 +287,13 @@ void PmergeMe::sortDeque(std::deque<int>& arr) {
 
 	// Step 5: Insert straggler if odd number of elements
 	if (hasStraggler) {
-		size_t insertPos = binarySearchDeque(mainChain, straggler, mainChain.size());
+		size_t insertPos =
+		    binarySearchDeque(mainChain, straggler, mainChain.size());
 		mainChain.insert(mainChain.begin() + insertPos, straggler);
 	}
 
 	arr = mainChain;
 }
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                               PUBLIC METHODS                               */
-/*                                                                            */
-/* ************************************************************************** */
 
 void PmergeMe::parseArguments(int argc, char** argv) {
 	for (int i = 1; i < argc; ++i) {

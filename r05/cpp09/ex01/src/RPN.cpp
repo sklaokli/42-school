@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 07:54:16 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/05/26 17:16:03 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/11/13 21:45:20 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,6 @@
 #include <iostream>
 #include <sstream>
 #include <stack>
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                 EXCEPTIONS                                 */
-/*                                                                            */
-/* ************************************************************************** */
 
 const char* RPN::InsufficientTokensException::what() const throw() {
 	return "Error";
@@ -40,12 +34,6 @@ const char* RPN::MalformedExpressionException::what() const throw() {
 const char* RPN::EmptyExpressionException::what() const throw() {
 	return "Error";
 }
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                               PUBLIC METHODS                               */
-/*                                                                            */
-/* ************************************************************************** */
 
 void RPN::calculate(const std::string& expression) {
 	std::string token;
@@ -79,12 +67,6 @@ void RPN::calculate(const std::string& expression) {
 	std::cout << stack.top() << std::endl;
 }
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                          ORTHODOX CANONICAL FORMS                          */
-/*                                                                            */
-/* ************************************************************************** */
-
 RPN::RPN() {}
 
 RPN::RPN(const RPN& other) {
@@ -97,12 +79,6 @@ RPN& RPN::operator=(const RPN& other) {
 }
 
 RPN::~RPN() {}
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                           PRIVATE STATIC UTILITIES                         */
-/*                                                                            */
-/* ************************************************************************** */
 
 bool RPN::isOperator(char c) {
 	return (c == '+' || c == '-' || c == '*' || c == '/');

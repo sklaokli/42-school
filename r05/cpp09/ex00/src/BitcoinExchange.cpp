@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 14:57:16 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/05/25 05:01:22 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/11/14 19:53:13 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,6 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                          ORTHODOX CANONICAL FORMS                          */
-/*                                                                            */
-/* ************************************************************************** */
 
 BitcoinExchange::BitcoinExchange() {}
 
@@ -39,12 +33,6 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& other) {
 
 BitcoinExchange::~BitcoinExchange() {}
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                               EXCEPTIONS                                   */
-/*                                                                            */
-/* ************************************************************************** */
-
 const char* BitcoinExchange::FileOpenException::what() const throw() {
 	return "Error: could not open file.";
 }
@@ -56,12 +44,6 @@ const char* BitcoinExchange::DatabaseHeaderException::what() const throw() {
 const char* BitcoinExchange::InputHeaderException::what() const throw() {
 	return "Error: bad input header.";
 }
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                             PUBLIC METHODS                                 */
-/*                                                                            */
-/* ************************************************************************** */
 
 /**
  * @brief Parses the internal reference CSV database to populate exchange rates.
@@ -168,12 +150,6 @@ void BitcoinExchange::processInput(const std::string& path) {
 	inputFile.close();
 }
 
-/* ************************************************************************** */
-/*                                                                            */
-/*                             PRIVATE METHODS                                */
-/*                                                                            */
-/* ************************************************************************** */
-
 /**
  * @brief Resolves the target currency amount using closest historical records.
  *
@@ -207,12 +183,6 @@ double BitcoinExchange::getExchangeAmount(
 	}
 	return value * it->second;
 }
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                           PRIVATE STATIC UTILITIES                         */
-/*                                                                            */
-/* ************************************************************************** */
 
 bool BitcoinExchange::isValidDate(const std::string& date) {
 	bool isInvalidFormat =
@@ -316,9 +286,8 @@ std::string BitcoinExchange::trimWhitespace(const std::string& str) {
 	return str.substr(first, (last - first + 1));
 }
 
-bool BitcoinExchange::splitTokens(
-    const std::string& str, char delimiter, std::string& first,
-    std::string& second) {
+bool BitcoinExchange::splitTokens(const std::string& str, char delimiter,
+    std::string& first, std::string& second) {
 	std::string::size_type pos = str.find(delimiter);
 	if (pos == std::string::npos ||
 	    str.find(delimiter, pos + 1) != std::string::npos) {
