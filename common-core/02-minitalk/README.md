@@ -1,7 +1,19 @@
 # 02-minitalk
 
-Client/server inter-process communication (IPC) in C via Unix signals (`SIGUSR1` / `SIGUSR2`).
+42 Rank 02 project — client/server inter-process communication (IPC) in C transmitting arbitrary UTF-8 messages bit-by-bit using Unix signals (`SIGUSR1` / `SIGUSR2`) with per-bit acknowledgment.
 
-## Status
+## Build & Usage
 
-_Placeholder — source code to be migrated from `archive/v1`._
+```bash
+make        # build ./server and ./client
+make test   # run end-to-end IPC + error-handling smoke tests (tests/test_minitalk.sh)
+make clean  # remove build/
+make fclean # remove build/, server, and client
+```
+
+Run manually in two terminals:
+
+```bash
+./server                  # prints PID: <pid>
+./client <pid> "Hello 42" # transmits message bit-by-bit
+```
