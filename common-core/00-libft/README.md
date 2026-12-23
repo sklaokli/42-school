@@ -7,7 +7,7 @@
 ```bash
 make        # build libft.a (mandatory)
 make bonus  # add linked list functions to libft.a
-make test   # build with bonus and run 50 unit tests (tests/testMain.c)
+make test   # build with bonus and run unit tests for all 43 functions (tests/testMain.c)
 make clean  # remove object files
 make fclean # remove object files and libft.a
 make re     # full rebuild

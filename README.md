@@ -37,6 +37,18 @@ cd common-core/03-minishell && make
 cd common-core/05-cpp/cpp09/ex00 && make
 ```
 
+## Project Standard
+
+Every migrated project in this repo follows a consistent baseline:
+
+- **Hygiene:** Lowercase `kebab-case` folders, no build artifacts (`.o`/`.a`/binaries), no `.env`/secrets, no `*.pdf` subjects, no loose scratch `main.c` in project root.
+- **`Makefile` contract:** `all`, `clean`, `fclean`, `re` (+ `bonus` / `test` where applicable), `-Wall -Wextra -Werror` (`-std=c++98` for C++), zero relink on repeated `make`, and `make fclean` leaves `git status` clean.
+- **Tests (`tests/` + `make test`):**
+  - *C libraries (`00-libft`, `01-ft-printf`, `01-get-next-line`):* 100% public function coverage + 0 Valgrind leaks/errors.
+  - *CLI / algorithms (`02-minitalk`, `02-push-swap`, `03-minishell`, `03-philosophers`):* Automated smoke tests in `tests/` + Valgrind where applicable.
+  - *GUI / OOP modules / infra:* Clean build (`-Wall -Wextra -Werror`), zero relink, and clean `fclean`.
+- **`README.md`:** Concise summary, verified build/usage commands, and overview (preserving existing deep READMEs).
+
 ## Active Project Workflow
 
 Projects in active development (both Common Core and Outer Core) live locally in their target path as their own Git repo, listed in the root `.gitignore` so `42-school` tracks only finished work.
