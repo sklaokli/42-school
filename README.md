@@ -23,15 +23,15 @@ I walked into the **May 2024 Piscine** with essentially **zero programming knowl
 What kept me hooked wasn't just learning syntax — it was discovering whole new worlds through projects: building my first interactive 2D game in **[so_long](common-core/02-so-long/)**, demystifying how Linux shells actually work in **[minishell](common-core/03-minishell/)**, exploring 3D vector math and lighting in **[miniRT](common-core/04-minirt/)**, and wiring together a real multi-service server stack in **[Inception](common-core/05-inception/)**. Every rank pushes you into unfamiliar territory and forces you to learn how things work under the hood.
 
 ```mermaid
-flowchart LR
-    P["Piscine<br/>May 2024"] --> R0["Rank 00 ✅<br/>C Fundamentals"]
-    R0 --> R1["Rank 01 ✅<br/>I/O & Linux Admin"]
-    R1 --> R2["Rank 02 ✅<br/>Algorithms, IPC & 2D"]
-    R2 --> R3["Rank 03 ✅<br/>Shell & Concurrency"]
-    R3 --> R4["Rank 04 ✅<br/>C++ OOP & 3D Graphics"]
-    R4 --> R5["Rank 05 🚧<br/>STL, Docker & HTTP"]
-    R5 --> R6["Rank 06 ⏳<br/>Full-Stack Capstone"]
-    R6 --> OC["Outer Core ⏳<br/>Specialization"]
+flowchart TD
+    P["Piscine (May 2024)"] --> R0["Rank 00 ✅ — C Fundamentals"]
+    R0 --> R1["Rank 01 ✅ — I/O & Linux Admin"]
+    R1 --> R2["Rank 02 ✅ — Algorithms, IPC & 2D"]
+    R2 --> R3["Rank 03 ✅ — Shell & Concurrency"]
+    R3 --> R4["Rank 04 ✅ — C++ OOP & 3D Graphics"]
+    R4 --> R5["Rank 05 🚧 — STL, Docker & HTTP"]
+    R5 --> R6["Rank 06 ⏳ — Full-Stack Capstone"]
+    R6 --> OC["Outer Core ⏳ — Specialization"]
 ```
 
 ---
