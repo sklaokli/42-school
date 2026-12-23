@@ -9,8 +9,14 @@ INC_DIR		= include
 BUILD_DIR	= build
 TEST_DIR	= tests
 
-SRCS		= ft_printf.c format_c_pcnt.c format_s.c format_u.c \
-			  format_p.c format_d_i.c format_x_X.c utils.c
+HEADERS		= $(INC_DIR)/ft_printf.h $(INC_DIR)/ft_printf_internal.h
+SRCS		= ft_printf.c \
+			  format/fmt_char.c \
+			  format/fmt_str.c \
+			  format/fmt_int.c \
+			  format/fmt_uint.c \
+			  format/fmt_hex.c \
+			  format/fmt_ptr.c
 
 OBJS		= $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
 TEST_BIN	= $(BUILD_DIR)/test_ft_printf
@@ -20,11 +26,9 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $(NAME) $(OBJS)
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(INC_DIR)/ft_printf.h | $(BUILD_DIR)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD_DIR):
-	@mkdir -p $(BUILD_DIR)
 
 test: $(NAME)
 	@$(CC) $(CFLAGS) $(TEST_DIR)/test_ft_printf.c -L. -lftprintf -o $(TEST_BIN)

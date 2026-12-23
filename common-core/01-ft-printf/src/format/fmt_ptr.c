@@ -1,28 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   format_u.c                                         :+:      :+:    :+:   */
+/*   fmt_ptr.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/09 01:51:56 by sklaokli          #+#    #+#             */
-/*   Updated: 2024/09/09 02:29:34 by sklaokli         ###   ########.fr       */
+/*   Created: 2024/09/09 01:51:26 by sklaokli          #+#    #+#             */
+/*   Updated: 2026/12/23 12:58:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 
-int	format_u(unsigned int n)
+int	fmt_ptr(unsigned long addr)
 {
 	int	len;
 
-	len = 0;
-	ft_putuns(n);
-	if (n == 0)
-		len++;
-	while (n > 0)
+	if (addr == 0)
+		return ((int)write(STDOUT_FILENO, "(nil)", 5));
+	len = (int)write(STDOUT_FILENO, "0x", 2);
+	put_hex(addr, 'x');
+	while (addr > 0)
 	{
-		n /= 10;
+		addr /= 16;
 		len++;
 	}
 	return (len);
