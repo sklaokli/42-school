@@ -1,0 +1,11 @@
+*.pdf
+.vscode/
+.resources/
+*.md
+!README.md
+!DEV_DOC.md
+!USER_DOC.md
+
+*.env
+secrets/*
+!secrets/.gitkeep
