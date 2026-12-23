@@ -41,9 +41,11 @@ cd common-core/05-cpp/cpp09/ex00 && make
 
 Every migrated project in this repo follows a consistent baseline:
 
+- **Internal layout:** Standard C/C++ projects use `include/`, `src/`, `lib/` (if vendored), `assets/` (if any), `tests/`, and `build/` (for `.o`, `.d`, stamps, and compiled test binaries). Native-layout exceptions: `01-born2beroot`, `04-netpractice`, `04-cpp`/`05-cpp` (`cppXX/exXX/`), and `05-inception` (`srcs/`, `secrets/`).
 - **Hygiene:** Lowercase `kebab-case` folders, no build artifacts (`.o`/`.a`/binaries), no `.env`/secrets, no `*.pdf` subjects, no loose scratch `main.c` in project root.
-- **`Makefile` contract:** `all`, `clean`, `fclean`, `re` (+ `bonus` / `test` where applicable), `-Wall -Wextra -Werror` (`-std=c++98` for C++), zero relink on repeated `make`, and `make fclean` leaves `git status` clean.
+- **`Makefile` contract:** `all`, `clean`, `fclean`, `re` (+ `bonus` / `test` where applicable), `-Wall -Wextra -Werror` (`-std=c++98` for C++), objects compiled into `build/`, zero relink on repeated `make`, and `make fclean` leaves `git status` clean.
 - **Tests (`tests/` + `make test`):**
+  - *Structure:* Lowercase `snake_case` entry point (`tests/test_<project>.c`, `.sh`, or `.py`) with optional `tests/fixtures/`; C test runners compile into `build/test_<project>`, exit `0` on pass / non-zero on fail.
   - *C libraries (`00-libft`, `01-ft-printf`, `01-get-next-line`):* 100% public function coverage + 0 Valgrind leaks/errors.
   - *CLI / algorithms (`02-minitalk`, `02-push-swap`, `03-minishell`, `03-philosophers`):* Automated smoke tests in `tests/` + Valgrind where applicable.
   - *GUI / OOP modules / infra:* Clean build (`-Wall -Wextra -Werror`), zero relink, and clean `fclean`.

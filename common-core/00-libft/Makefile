@@ -1,8 +1,13 @@
 NAME		= libft.a
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -I$(INC_DIR)
 AR			= ar rcs
-RM			= rm -f
+RM			= rm -rf
+
+SRC_DIR		= src
+INC_DIR		= include
+BUILD_DIR	= build
+TEST_DIR	= tests
 
 SRCS		= ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c \
 			  ft_isprint.c ft_strlen.c ft_memset.c ft_bzero.c \
@@ -19,17 +24,21 @@ SRCS_BONUS	= ft_lstnew_bonus.c ft_lstlast_bonus.c ft_lstadd_front_bonus.c \
 			  ft_lstadd_back_bonus.c ft_lstsize_bonus.c ft_lstdelone_bonus.c \
 			  ft_lstclear_bonus.c ft_lstiter_bonus.c ft_lstmap_bonus.c
 
-OBJS		= $(SRCS:.c=.o)
-OBJS_BONUS	= $(SRCS_BONUS:.c=.o)
-BONUS_STAMP	= .bonus
+OBJS		= $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
+OBJS_BONUS	= $(addprefix $(BUILD_DIR)/, $(SRCS_BONUS:.c=.o))
+BONUS_STAMP	= $(BUILD_DIR)/.bonus
+TEST_BIN	= $(BUILD_DIR)/test_libft
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(AR) $(NAME) $(OBJS)
 
-%.o: %.c libft.h
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(INC_DIR)/libft.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR):
+	@mkdir -p $(BUILD_DIR)
 
 bonus: $(BONUS_STAMP)
 
@@ -38,15 +47,14 @@ $(BONUS_STAMP): $(NAME) $(OBJS_BONUS)
 	@touch $(BONUS_STAMP)
 
 test: bonus
-	@$(CC) $(CFLAGS) tests/testMain.c -L. -lft -I. -o testRunner
-	@./testRunner
-	@$(RM) testRunner
+	@$(CC) $(CFLAGS) $(TEST_DIR)/test_libft.c -L. -lft -o $(TEST_BIN)
+	@./$(TEST_BIN)
 
 clean:
-	$(RM) $(OBJS) $(OBJS_BONUS) $(BONUS_STAMP)
+	$(RM) $(BUILD_DIR)
 
 fclean: clean
-	$(RM) $(NAME) testRunner
+	$(RM) $(NAME)
 
 re: fclean all
 
