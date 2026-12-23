@@ -1,44 +1,107 @@
 # 42-school
 
-42 Bangkok curriculum monorepo: **Common Core** (`common-core/`, Ranks `00`–`06`) and **Outer Core** (`outer-core/`, added as specialization projects start).
+My journey through the **[42 Bangkok](https://42bangkok.com)** software engineering curriculum — from zero programming background to building UNIX shells, 3D ray tracers, multi-container infrastructure, and an HTTP/1.1 server from scratch.
 
-## Layout
+> **Campus:** 42 Bangkok (KMITL) · **Started:** Piscine May 2024 / Common Core Aug 2024 · **Progress:** `14 / 16` Common Core projects completed · **Now building:** [webserv](https://github.com/sklaokli/webserv)
 
-- `common-core/` — Ranked Common Core projects (`00-libft` through `06-ft-transcendence`).
-- `outer-core/` — Post-Common Core specialization projects (created when started; stays flat at first, grouped by track such as `unix/`, `kernel/`, `devops/`, or `security/` once a track grows).
+---
 
-## Common Core
+## What is 42?
 
-| Rank | Project | Stack | Summary |
-| --- | --- | --- | --- |
-| `00` | [00-libft](common-core/00-libft/) | C | Reimplementation of standard C library functions and linked lists |
-| `01` | [01-born2beroot](common-core/01-born2beroot/) | Linux, Bash | Hardened Debian VM setup, LVM, SSH, UFW, sudoers, monitoring script |
-| `01` | [01-ft-printf](common-core/01-ft-printf/) | C | Variadic `printf` implementation |
-| `01` | [01-get-next-line](common-core/01-get-next-line/) | C | Buffered line-by-line file descriptor reader |
-| `02` | [02-minitalk](common-core/02-minitalk/) | C | Bit-level client/server IPC using Unix signals (`SIGUSR1`/`SIGUSR2`) |
-| `02` | [02-push-swap](common-core/02-push-swap/) | C | Stack sorting algorithm under restricted operations |
-| `02` | [02-so-long](common-core/02-so-long/) | C, MLX42 | 2D tile-based game with flood-fill map validation |
-| `03` | [03-minishell](common-core/03-minishell/) | C | Unix shell with lexer, parser, pipes, redirections, signals, and built-ins |
-| `03` | [03-philosophers](common-core/03-philosophers/) | C, pthreads | Dining Philosophers concurrency simulation with POSIX threads and mutexes |
-| `04` | [04-cpp](common-core/04-cpp/) | C++98 | Modules `cpp00`–`cpp04`: OOP, Orthodox Canonical Form, inheritance, polymorphism |
-| `04` | [04-minirt](common-core/04-minirt/) | C, MLX42 | Ray tracer for `.rt` scenes (camera, lighting, shadows, spheres/planes/cylinders) |
-| `04` | [04-netpractice](common-core/04-netpractice/) | Networking | TCP/IP subnetting (CIDR) and routing table exercises |
-| `05` | [05-cpp](common-core/05-cpp/) | C++98 | Modules `cpp05`–`cpp09`: exceptions, casts, templates, STL containers & algorithms |
-| `05` | [05-inception](common-core/05-inception/) | Docker, Debian | Multi-container stack (NGINX, WordPress, MariaDB, Redis, Adminer, GoAccess, FTP) |
-| `05` | [webserv](https://github.com/sklaokli/webserv) *(In Progress)* | C++98 | Non-blocking HTTP/1.1 server with `poll()`, NGINX-style config, and CGI |
+**42** is a tuition-free, project-based computer science network with campuses worldwide. There are no lectures, no professors, and no textbooks — you learn by building real systems from scratch and defending your code in front of peers.
 
-## Building
+- **Peer-to-peer learning:** Every project is evaluated live by fellow students — you must explain every line you wrote and survive edge-case testing.
+- **From first principles:** No high-level shortcuts. You implement your own `libc`, memory/file readers, process pipelines, mutex synchronization, ray-object math, and networking engines.
+- **Strict constraints:** C projects follow the **42 Norm** (*Norminette*) — max 25 lines per function, 5 functions per file, no `for` loops, zero memory leaks, and `-Wall -Wextra -Werror`.
 
-Each compilable project is self-contained with its own `Makefile`:
+---
+
+## My Journey
+
+I walked into the **May 2024 Piscine** with essentially **zero programming knowledge**, and started the **Common Core in August 2024**.
+
+What kept me hooked wasn't just learning syntax — it was discovering whole new worlds through projects: building my first interactive 2D game in **[so_long](common-core/02-so-long/)**, demystifying how Linux shells actually work in **[minishell](common-core/03-minishell/)**, exploring 3D vector math and lighting in **[miniRT](common-core/04-minirt/)**, and wiring together a real multi-service server stack in **[Inception](common-core/05-inception/)**. Every rank pushes you into unfamiliar territory and forces you to learn how things work under the hood.
+
+```mermaid
+flowchart LR
+    P["Piscine<br/>May 2024"] --> R0["Rank 00 ✅<br/>C Fundamentals"]
+    R0 --> R1["Rank 01 ✅<br/>I/O & Linux Admin"]
+    R1 --> R2["Rank 02 ✅<br/>Algorithms, IPC & 2D"]
+    R2 --> R3["Rank 03 ✅<br/>Shell & Concurrency"]
+    R3 --> R4["Rank 04 ✅<br/>C++ OOP & 3D Graphics"]
+    R4 --> R5["Rank 05 🚧<br/>STL, Docker & HTTP"]
+    R5 --> R6["Rank 06 ⏳<br/>Full-Stack Capstone"]
+    R6 --> OC["Outer Core ⏳<br/>Specialization"]
+```
+
+---
+
+## Standout Projects
+
+- **[02-so-long](common-core/02-so-long/)** *(C, MLX42)* — My first graphical project: 2D tile rendering, sprite handling, keyboard input, and flood-fill path validation. Sparked my interest in game development.
+- **[03-minishell](common-core/03-minishell/)** *(C, UNIX)* — Building a POSIX-style shell from scratch: tokenization, AST parsing, pipes, heredocs, redirections, signals, and built-ins.
+- **[04-minirt](common-core/04-minirt/)** *(C, MLX42)* — Diving into 3D linear algebra and ray tracing: camera projections, ray-sphere/plane/cylinder intersections, diffuse lighting, and shadows.
+- **[05-inception](common-core/05-inception/)** *(Docker, Debian)* — Stepping into DevOps by building a multi-container stack (`NGINX`, `WordPress`, `MariaDB`, `Redis`, `Adminer`, `GoAccess`, `FTP`) from scratch on Debian Bookworm.
+- **[webserv](https://github.com/sklaokli/webserv)** *(C++98 — In Progress)* — Non-blocking HTTP/1.1 web server with `poll()`, NGINX-style configuration, static/dynamic routing, and CGI execution.
+
+---
+
+## Common Core Progress
+
+| Rank | Status | Project | Stack | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| `00` | Done | [00-libft](common-core/00-libft/) | `C` | Reimplementation of standard C library functions and linked lists |
+| `01` | Done | [01-born2beroot](common-core/01-born2beroot/) | `Linux`, `Bash` | Hardened Debian VM setup, LVM, SSH, UFW, sudoers, monitoring script |
+| `01` | Done | [01-ft-printf](common-core/01-ft-printf/) | `C` | Variadic `printf` implementation |
+| `01` | Done | [01-get-next-line](common-core/01-get-next-line/) | `C` | Buffered line-by-line file descriptor reader |
+| `02` | Done | [02-minitalk](common-core/02-minitalk/) | `C` | Bit-level client/server IPC using UNIX signals (`SIGUSR1`/`SIGUSR2`) |
+| `02` | Done | [02-push-swap](common-core/02-push-swap/) | `C` | Stack sorting algorithm under restricted operations |
+| `02` | Done | [02-so-long](common-core/02-so-long/) | `C`, `MLX42` | 2D tile-based game with flood-fill map validation |
+| `03` | Done | [03-minishell](common-core/03-minishell/) | `C` | UNIX shell with lexer, parser, pipes, redirections, signals, and built-ins |
+| `03` | Done | [03-philosophers](common-core/03-philosophers/) | `C`, `pthreads` | Dining Philosophers concurrency simulation with POSIX threads and mutexes |
+| `04` | Done | [04-cpp](common-core/04-cpp/) | `C++98` | Modules `cpp00`–`cpp04`: OOP, Orthodox Canonical Form, inheritance, polymorphism |
+| `04` | Done | [04-minirt](common-core/04-minirt/) | `C`, `MLX42` | Ray tracer for `.rt` scenes (camera, lighting, shadows, spheres/planes/cylinders) |
+| `04` | Done | [04-netpractice](common-core/04-netpractice/) | `Networking` | TCP/IP subnetting (CIDR) and routing table exercises |
+| `05` | Done | [05-cpp](common-core/05-cpp/) | `C++98` | Modules `cpp05`–`cpp09`: exceptions, casts, templates, STL containers & algorithms |
+| `05` | Done | [05-inception](common-core/05-inception/) | `Docker`, `Debian` | Multi-container stack (NGINX, WordPress, MariaDB, Redis, Adminer, GoAccess, FTP) |
+| `05` | In Progress | [webserv](https://github.com/sklaokli/webserv) | `C++98` | Non-blocking HTTP/1.1 server with `poll()`, NGINX-style config, and CGI |
+| `06` | Upcoming | `06-ft-transcendence` | `Full-Stack` | Final Common Core capstone web application |
+
+---
+
+## What's Next (`outer-core/`)
+
+Once I wrap up Common Core (`webserv` and `ft_transcendence`), I plan to branch into `outer-core/` following the areas that excite me most (in order of interest):
+
+1. **Game Development** — game loops, engine architecture, physics, and interactive systems
+2. **DevOps & Infrastructure** — containers, networking, automation, and reliable deployment
+3. **UNIX & Systems** — low-level OS internals, processes, and systems engineering
+4. **Computer Graphics** — rendering pipelines, math, shaders, and 3D engines
+
+*(Plus exploring data engineering / analytics along the way.)*
+
+---
+
+## Building a Project
+
+Each compilable project is self-contained with its own `Makefile` (and `make test` where available):
 
 ```bash
-cd common-core/00-libft && make
+cd common-core/00-libft && make && make test
 cd common-core/03-minishell && make
 cd common-core/05-cpp/cpp09/ex00 && make
 ```
 
-## Project Standard
+---
 
+<details>
+<summary><strong>Repository Layout & Project Standard</strong></summary>
+
+### Layout
+- `common-core/` — Ranked Common Core projects (`00-libft` through `06-ft-transcendence`).
+- `outer-core/` — Post-Common Core specialization projects (stays flat at first, grouped by track once a track grows).
+
+### Project Standard
 Every migrated project in this repo follows a consistent baseline:
 
 - **Internal layout:** Standard C/C++ projects use `include/`, `src/`, `lib/` (if vendored), `assets/` (if any), `tests/`, and `build/` (for `.o`, `.d`, stamps, and compiled test binaries). Native-layout exceptions: `01-born2beroot`, `04-netpractice`, `04-cpp`/`05-cpp` (`cppXX/exXX/`), and `05-inception` (`srcs/`, `secrets/`).
@@ -51,7 +114,10 @@ Every migrated project in this repo follows a consistent baseline:
   - *GUI / OOP modules / infra:* Clean build (`-Wall -Wextra -Werror`), zero relink, and clean `fclean`.
 - **`README.md`:** Concise summary, verified build/usage commands, and overview (preserving existing deep READMEs).
 
-## Active Project Workflow
+</details>
+
+<details>
+<summary><strong>Active Project Workflow (GitHub + 42 Vogsphere)</strong></summary>
 
 Projects in active development (both Common Core and Outer Core) live locally in their target path as their own Git repo, listed in the root `.gitignore` so `42-school` tracks only finished work.
 
@@ -79,3 +145,5 @@ rm -rf common-core/05-webserv/.git
 git add .gitignore README.md common-core/05-webserv
 git commit -m "feat(05): add webserv"
 ```
+
+</details>
