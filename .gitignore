@@ -1,0 +1,26 @@
+# Active nested project repos (tracked in their own GitHub repos until finished)
+common-core/05-webserv/
+
+# C / C++ build artifacts
+*.o
+*.a
+*.d
+*.out
+*.so
+*.dylib
+build/
+obj/
+
+# Secrets & local environment
+.env
+common-core/05-inception/secrets/*
+!common-core/05-inception/secrets/.gitkeep
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.venv/
