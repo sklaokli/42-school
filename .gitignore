@@ -8,6 +8,7 @@ common-core/05-webserv/
 *.out
 *.so
 *.dylib
+.bonus
 build/
 obj/
 
