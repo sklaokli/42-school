@@ -37,7 +37,7 @@ My journey through the **[42 Bangkok](https://42bangkok.com)** software engineer
 
 ## Common Core
 
-*Status: ⭐ `125/100` (full bonus) · ✅ passed · 🚧 in progress · ⏳ upcoming*
+**Status:** ⭐ `125/100` (full bonus) · ✅ passed · 🚧 in progress · ⏳ upcoming
 
 | Rank | Status | Score | Project | Stack | Summary |
 | :---: | :---: | :---: | :--- | :--- | :--- |
