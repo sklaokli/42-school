@@ -37,24 +37,26 @@ My journey through the **[42 Bangkok](https://42bangkok.com)** software engineer
 
 ## Common Core
 
-| Rank | Status | Project | Stack | Summary |
-| :---: | :---: | :--- | :--- | :--- |
-| `00` | ✅ | [libft](https://github.com/sklaokli/libft) | `C` | Reimplementation of standard C library functions and linked lists |
-| `01` | ✅ | [born2beroot](https://github.com/sklaokli/born2beroot) | `Linux` `Bash` | Hardened Debian VM setup, LVM, SSH, UFW, sudoers, monitoring script |
-| `01` | ✅ | [ft_printf](https://github.com/sklaokli/ft_printf) | `C` | Variadic `printf` implementation |
-| `01` | ✅ | [get_next_line](https://github.com/sklaokli/get_next_line) | `C` | Buffered line-by-line file descriptor reader |
-| `02` | ✅ | [minitalk](https://github.com/sklaokli/minitalk) | `C` | Bit-level client/server IPC using UNIX signals (`SIGUSR1`/`SIGUSR2`) |
-| `02` | ✅ | [push_swap](https://github.com/sklaokli/push_swap) | `C` | Stack sorting algorithm under restricted operations |
-| `02` | ✅ | [so_long](https://github.com/sklaokli/so_long) | `C` `MLX42` | 2D tile-based game with flood-fill map validation |
-| `03` | ✅ | [minishell](https://github.com/sklaokli/minishell) | `C` | UNIX shell with lexer, parser, pipes, redirections, signals, and built-ins |
-| `03` | ✅ | [philosophers](https://github.com/sklaokli/philosophers) | `C` `pthreads` | Dining Philosophers concurrency simulation with POSIX threads and mutexes |
-| `04` | ✅ | [cpp00](https://github.com/sklaokli/cpp00) · [01](https://github.com/sklaokli/cpp01) · [02](https://github.com/sklaokli/cpp02) · [03](https://github.com/sklaokli/cpp03) · [04](https://github.com/sklaokli/cpp04) | `C++98` | OOP, Orthodox Canonical Form, inheritance, and polymorphism |
-| `04` | ✅ | [miniRT](https://github.com/sklaokli/miniRT) | `C` `MLX42` | Ray tracer for `.rt` scenes (camera, lighting, shadows, spheres/planes/cylinders) |
-| `04` | ✅ | [NetPractice](https://github.com/sklaokli/NetPractice) | `Networking` | TCP/IP subnetting (CIDR) and routing table exercises |
-| `05` | ✅ | [cpp05](https://github.com/sklaokli/cpp05) · [06](https://github.com/sklaokli/cpp06) · [07](https://github.com/sklaokli/cpp07) · [08](https://github.com/sklaokli/cpp08) · [09](https://github.com/sklaokli/cpp09) | `C++98` | Exceptions, casts, templates, STL containers, and algorithms |
-| `05` | ✅ | [Inception](https://github.com/sklaokli/Inception) | `Docker` `Debian` | Multi-container stack (NGINX, WordPress, MariaDB, Redis, Adminer, GoAccess, FTP) |
-| `05` | 🚧 | [webserv](https://github.com/sklaokli/webserv) | `C++98` | Non-blocking HTTP/1.1 server with `poll()`, NGINX-style config, and CGI |
-| `06` | ⏳ | `ft_transcendence` | `Full-Stack` | Final Common Core capstone web application |
+| Rank | Status | Score | Project | Stack | Summary |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| `00` | ✅ | `125/100` | [libft](https://github.com/sklaokli/libft) | `C` | Reimplementation of standard C library functions and linked lists |
+| `01` | ✅ | `120/100` | [born2beroot](https://github.com/sklaokli/born2beroot) | `Linux` `Bash` | Hardened Debian VM setup, LVM, SSH, UFW, sudoers, monitoring script |
+| `01` | ✅ | `100/100` | [ft_printf](https://github.com/sklaokli/ft_printf) | `C` | Variadic `printf` implementation |
+| `01` | ✅ | `125/100` | [get_next_line](https://github.com/sklaokli/get_next_line) | `C` | Buffered line-by-line file descriptor reader |
+| `02` | ✅ | `125/100` | [minitalk](https://github.com/sklaokli/minitalk) | `C` | Bit-level client/server IPC using UNIX signals (`SIGUSR1`/`SIGUSR2`) |
+| `02` | ✅ | `118/100` | [push_swap](https://github.com/sklaokli/push_swap) | `C` | Stack sorting algorithm under restricted operations |
+| `02` | ✅ | `100/100` | [so_long](https://github.com/sklaokli/so_long) | `C` `MLX42` | 2D tile-based game with flood-fill map validation |
+| `03` | ✅ | `95/100` | [minishell](https://github.com/sklaokli/minishell) | `C` | UNIX shell with lexer, parser, pipes, redirections, signals, and built-ins |
+| `03` | ✅ | `100/100` | [philosophers](https://github.com/sklaokli/philosophers) | `C` `pthreads` | Dining Philosophers concurrency simulation with POSIX threads and mutexes |
+| `04` | ✅ | `100/100` | [cpp00](https://github.com/sklaokli/cpp00) · [01](https://github.com/sklaokli/cpp01) · [02](https://github.com/sklaokli/cpp02) · [03](https://github.com/sklaokli/cpp03) · [04](https://github.com/sklaokli/cpp04) | `C++98` | OOP, Orthodox Canonical Form, inheritance, and polymorphism |
+| `04` | ✅ | `105/100` | [miniRT](https://github.com/sklaokli/miniRT) | `C` `MLX42` | Ray tracer for `.rt` scenes (camera, lighting, shadows, spheres/planes/cylinders) |
+| `04` | ✅ | `100/100` | [NetPractice](https://github.com/sklaokli/NetPractice) | `Networking` | TCP/IP subnetting (CIDR) and routing table exercises |
+| `05` | ✅ | `100/100` | [cpp05](https://github.com/sklaokli/cpp05) · [06](https://github.com/sklaokli/cpp06) · [07](https://github.com/sklaokli/cpp07) · [08](https://github.com/sklaokli/cpp08) · [09](https://github.com/sklaokli/cpp09) | `C++98` | Exceptions, casts, templates, STL containers, and algorithms |
+| `05` | ✅ | `125/100` | [Inception](https://github.com/sklaokli/Inception) | `Docker` `Debian` | Multi-container stack (NGINX, WordPress, MariaDB, Redis, Adminer, GoAccess, FTP) |
+| `05` | 🚧 | `—` | [webserv](https://github.com/sklaokli/webserv) | `C++98` | Non-blocking HTTP/1.1 server with `poll()`, NGINX-style config, and CGI |
+| `06` | ⏳ | `—` | `ft_transcendence` | `Full-Stack` | Final Common Core capstone web application |
+
+> **Exams:** Exam Rank `02`, `03`, `04`, and `05` — all passed at `100/100`.
 
 ## My Journey
 
