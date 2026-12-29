@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
+  <img alt="Sorawit Klaokliang (sklaokli) — 42 Bangkok" src="assets/header-dark.svg" width="100%" />
+</picture>
+
 # 42-school
 
 My journey through the **[42 Bangkok](https://42bangkok.com)** software engineering curriculum — from zero programming background to building UNIX shells, 3D ray tracers, multi-container infrastructure, and an HTTP/1.1 server from scratch.
