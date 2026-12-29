@@ -35,9 +35,12 @@ My journey through the **[42 Bangkok](https://42bangkok.com)** software engineer
 - **[minishell](https://github.com/sklaokli/minishell)** `C` `UNIX` — POSIX-style shell built from scratch: lexer, AST parser, pipes, heredocs, redirections, signals, and built-ins.
 - **[so_long](https://github.com/sklaokli/so_long)** `C` `MLX42` — First graphical project: 2D tile rendering, sprite handling, keyboard input, and flood-fill path validation. Sparked my interest in game development.
 
-| [**miniRT**](https://github.com/sklaokli/miniRT) — 3D Ray Tracer (`garden.rt`) | [**so_long**](https://github.com/sklaokli/so_long) — 2D Tile Game (MLX42) |
-| :---: | :---: |
-| [![miniRT rendered scene](assets/minirt-preview.png)](https://github.com/sklaokli/miniRT) | [![so_long gameplay map](assets/solong-preview.png)](https://github.com/sklaokli/so_long) |
+<p align="center">
+  <a href="https://github.com/sklaokli/miniRT"><img src="assets/minirt-preview.png" alt="miniRT — 3D Ray Tracer (garden.rt)" width="49%" /></a>
+  <a href="https://github.com/sklaokli/so_long"><img src="assets/solong-preview.gif" alt="so_long — 2D Tile Game (MLX42)" width="49%" /></a>
+  <br />
+  <sub>Left: <a href="https://github.com/sklaokli/miniRT"><strong>miniRT</strong></a> (<code>garden.rt</code>) · Right: <a href="https://github.com/sklaokli/so_long"><strong>so_long</strong></a> (MLX42)</sub>
+</p>
 
 ## Common Core
 
