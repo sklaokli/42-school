@@ -1,18 +1,6 @@
-# C / C++ build artifacts
-*.o
-*.a
-*.d
-*.out
-*.so
-*.dylib
-.bonus
-build/
-obj/
-
-# Secrets & local environment
-.env
-common-core/05-inception/secrets/*
-!common-core/05-inception/secrets/.gitkeep
+# Standalone project clones managed locally via repos.tsv + Makefile
+common-core/
+outer-core/
 
 # OS & editor files
 .DS_Store

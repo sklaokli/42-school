@@ -1,26 +1,52 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help init sync status ssh-push
+MANIFEST        := repos.tsv
+CLONE_BASE      ?= git@github.com:
+
+.PHONY: help init init-https pull status list
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*##"; printf "Usage: make [target]\n\nTargets:\n"} \
 		/^[a-zA-Z_-]+:.*##/ { printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2 }' \
 		$(MAKEFILE_LIST)
 
-init: ## Initialize all submodules on 'main' and configure SSH push URLs
-	git submodule update --init --recursive
-	git submodule foreach --quiet 'git checkout main'
-	@$(MAKE) --no-print-directory ssh-push
+init: ## Clone all missing standalone repos from repos.tsv (via SSH)
+	@awk '!/^#/ && NF == 2 {print $$1, $$2}' $(MANIFEST) | while read -r path repo; do \
+		if [ -d "$$path/.git" ]; then \
+			echo "[ok] $$path"; \
+		else \
+			mkdir -p "$$(dirname "$$path")"; \
+			git clone "$(CLONE_BASE)$$repo.git" "$$path"; \
+		fi; \
+	done
 
-sync: ## Pull latest 'main' from all standalone repos into 42-school
-	git submodule update --remote --merge
+init-https: ## Clone all missing standalone repos via HTTPS (no SSH key needed)
+	@$(MAKE) --no-print-directory init CLONE_BASE=https://github.com/
+
+pull: ## Pull latest commits across all local standalone repos
+	@awk '!/^#/ && NF == 2 {print $$1, $$2}' $(MANIFEST) | while read -r path repo; do \
+		if [ -d "$$path/.git" ]; then \
+			printf "[pull] %-28s " "$$path"; \
+			git -C "$$path" pull --ff-only; \
+		else \
+			echo "[miss] $$path (run 'make init')"; \
+		fi; \
+	done
+
+status: ## Show hub status and any dirty/unpushed standalone repos
+	@echo "=== 42-school (hub) ==="
 	@git status -sb
+	@awk '!/^#/ && NF == 2 {print $$1}' $(MANIFEST) | while read -r path; do \
+		if [ ! -d "$$path/.git" ]; then \
+			echo "=== $$path (missing) ==="; \
+		else \
+			st=$$(git -C "$$path" status -sb); \
+			if [ "$$(echo "$$st" | wc -l)" -gt 1 ] || echo "$$st" | grep -qE "ahead|behind"; then \
+				echo "=== $$path ==="; \
+				echo "$$st"; \
+			fi; \
+		fi; \
+	done
 
-status: ## Show root status and any dirty/unpushed submodules
-	@echo "=== 42-school (root) ==="
-	@git status -sb
-	@git submodule foreach --quiet 'st=$$(git status -sb); if [ "$$(echo "$$st" | wc -l)" -gt 1 ] || echo "$$st" | grep -qE "ahead|behind"; then echo "=== $$sm_path ==="; echo "$$st"; fi'
-
-ssh-push: ## Configure SSH pushurl on all submodules (for git push inside projects)
-	@git submodule foreach --quiet 'url=$$(git config --get remote.origin.url); ssh_url=$$(echo "$$url" | sed -E "s|^https://github\.com/|git@github.com:|"); git config remote.origin.pushurl "$$ssh_url"'
-	@echo "Configured SSH pushurl for all submodules."
+list: ## List all tracked project paths and standalone repositories
+	@awk '!/^#/ && NF == 2 {printf "  %-28s -> https://github.com/%s\n", $$1, $$2}' $(MANIFEST)
