@@ -1,0 +1,92 @@
+[submodule "common-core/00-libft"]
+	path = common-core/00-libft
+	url = https://github.com/sklaokli/libft.git
+	branch = main
+[submodule "common-core/01-born2beroot"]
+	path = common-core/01-born2beroot
+	url = https://github.com/sklaokli/born2beroot.git
+	branch = main
+[submodule "common-core/01-ft-printf"]
+	path = common-core/01-ft-printf
+	url = https://github.com/sklaokli/ft_printf.git
+	branch = main
+[submodule "common-core/01-get-next-line"]
+	path = common-core/01-get-next-line
+	url = https://github.com/sklaokli/get_next_line.git
+	branch = main
+[submodule "common-core/02-minitalk"]
+	path = common-core/02-minitalk
+	url = https://github.com/sklaokli/minitalk.git
+	branch = main
+[submodule "common-core/02-push-swap"]
+	path = common-core/02-push-swap
+	url = https://github.com/sklaokli/push_swap.git
+	branch = main
+[submodule "common-core/02-so-long"]
+	path = common-core/02-so-long
+	url = https://github.com/sklaokli/so_long.git
+	branch = main
+[submodule "common-core/03-minishell"]
+	path = common-core/03-minishell
+	url = https://github.com/sklaokli/minishell.git
+	branch = main
+[submodule "common-core/03-philosophers"]
+	path = common-core/03-philosophers
+	url = https://github.com/sklaokli/philosophers.git
+	branch = main
+[submodule "common-core/04-cpp/cpp00"]
+	path = common-core/04-cpp/cpp00
+	url = https://github.com/sklaokli/cpp00.git
+	branch = main
+[submodule "common-core/04-cpp/cpp01"]
+	path = common-core/04-cpp/cpp01
+	url = https://github.com/sklaokli/cpp01.git
+	branch = main
+[submodule "common-core/04-cpp/cpp02"]
+	path = common-core/04-cpp/cpp02
+	url = https://github.com/sklaokli/cpp02.git
+	branch = main
+[submodule "common-core/04-cpp/cpp03"]
+	path = common-core/04-cpp/cpp03
+	url = https://github.com/sklaokli/cpp03.git
+	branch = main
+[submodule "common-core/04-cpp/cpp04"]
+	path = common-core/04-cpp/cpp04
+	url = https://github.com/sklaokli/cpp04.git
+	branch = main
+[submodule "common-core/04-minirt"]
+	path = common-core/04-minirt
+	url = https://github.com/sklaokli/miniRT.git
+	branch = main
+[submodule "common-core/04-netpractice"]
+	path = common-core/04-netpractice
+	url = https://github.com/sklaokli/NetPractice.git
+	branch = main
+[submodule "common-core/05-cpp/cpp05"]
+	path = common-core/05-cpp/cpp05
+	url = https://github.com/sklaokli/cpp05.git
+	branch = main
+[submodule "common-core/05-cpp/cpp06"]
+	path = common-core/05-cpp/cpp06
+	url = https://github.com/sklaokli/cpp06.git
+	branch = main
+[submodule "common-core/05-cpp/cpp07"]
+	path = common-core/05-cpp/cpp07
+	url = https://github.com/sklaokli/cpp07.git
+	branch = main
+[submodule "common-core/05-cpp/cpp08"]
+	path = common-core/05-cpp/cpp08
+	url = https://github.com/sklaokli/cpp08.git
+	branch = main
+[submodule "common-core/05-cpp/cpp09"]
+	path = common-core/05-cpp/cpp09
+	url = https://github.com/sklaokli/cpp09.git
+	branch = main
+[submodule "common-core/05-inception"]
+	path = common-core/05-inception
+	url = https://github.com/sklaokli/Inception.git
+	branch = main
+[submodule "common-core/05-webserv"]
+	path = common-core/05-webserv
+	url = https://github.com/sklaokli/webserv.git
+	branch = main

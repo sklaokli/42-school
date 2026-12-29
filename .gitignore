@@ -1,6 +1,3 @@
-# Active nested project repos (tracked in their own GitHub repos until finished)
-common-core/05-webserv/
-
 # C / C++ build artifacts
 *.o
 *.a

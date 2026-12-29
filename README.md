@@ -118,6 +118,14 @@ Once I wrap up Common Core (`webserv` and `ft_transcendence`), I plan to branch 
 
 ## Building a Project
 
+Clone with all project submodules initialized:
+
+```bash
+git clone --recurse-submodules https://github.com/sklaokli/42-school.git
+cd 42-school
+# Or, if already cloned: make init
+```
+
 Each compilable project is self-contained with its own `Makefile` (and `make test` where available):
 
 ```bash
@@ -132,11 +140,11 @@ cd common-core/05-cpp/cpp09/ex00 && make
 <summary><strong>Repository Layout & Project Standard</strong></summary>
 
 ### Layout
-- `common-core/` — Ranked Common Core projects (`00-libft` through `06-ft-transcendence`).
-- `outer-core/` — Post-Common Core specialization projects (stays flat at first, grouped by track once a track grows).
+- `common-core/` — Ranked Common Core projects (`00-libft` through `06-ft-transcendence`), each tracked as its own standalone Git submodule.
+- `outer-core/` — Post-Common Core specialization projects (added as submodules under `outer-core/`).
 
 ### Project Standard
-Every migrated project in this repo follows a consistent baseline:
+Every project tracked by this repo follows a consistent baseline:
 
 - **Internal layout:** Standard C/C++ projects use `include/`, `src/`, `lib/` (if vendored), `assets/` (if any), `tests/`, and `build/` (for `.o`, `.d`, stamps, and compiled test binaries). Native-layout exceptions: `01-born2beroot`, `04-netpractice`, `04-cpp`/`05-cpp` (`cppXX/exXX/`), and `05-inception` (`srcs/`, `secrets/`).
 - **Hygiene:** Lowercase `kebab-case` folders, no build artifacts (`.o`/`.a`/binaries), no `.env`/secrets, no `*.pdf` subjects, no loose scratch `main.c` in project root.
@@ -151,33 +159,37 @@ Every migrated project in this repo follows a consistent baseline:
 </details>
 
 <details>
-<summary><strong>Active Project Workflow (GitHub + 42 Vogsphere)</strong></summary>
+<summary><strong>Submodule Workflow (Standalone Repos + Auto-Sync)</strong></summary>
 
-Projects in active development (both Common Core and Outer Core) live locally in their target path as their own Git repo, listed in the root `.gitignore` so `42-school` tracks only finished work.
+Every project lives in its own standalone GitHub repo and is tracked inside `42-school` as a Git submodule (`branch = main`). All code edits happen inside the standalone project repos; `42-school` stays in sync manually (`make sync`) or automatically via GitHub Actions (`.github/workflows/sync-submodules.yml`).
 
-### 1. Clone an active project & configure two remotes
+### 1. First-time setup on a machine
 ```bash
-git clone git@github.com:sklaokli/webserv.git common-core/05-webserv
-cd common-core/05-webserv
+git clone --recurse-submodules git@github.com:sklaokli/42-school.git
+cd 42-school
+make init   # checks out 'main' and sets SSH pushurl on every submodule
+```
 
-# Keep origin for GitHub (main) and vogsphere for 42 Intra (master)
+### 2. Add a new project submodule & optional 42 Vogsphere remote
+```bash
+git submodule add -b main https://github.com/sklaokli/<repo>.git common-core/<project>
+make ssh-push
+
+cd common-core/<project>
 git remote add vogsphere git@vogsphere.42bangkok.com:vogsphere/intra-uuid-...
 git config remote.vogsphere.push refs/heads/main:refs/heads/master
 ```
 
-- Daily work (GitHub): `git push`
-- Submit to 42 Intra (`master`): `git push vogsphere`
-
-### 2. Graduate a finished project into `42-school`
-Once defended, `42-school` becomes the single source of truth *(large standalone capstones like `ft_transcendence` or multi-month Outer Core projects can optionally stay in their own public repo and remain linked from this README)*:
-
+### 3. Update any project (active or finished)
 ```bash
-# 1. Push final commits to GitHub & Vogsphere, then archive the standalone GitHub repo
-# 2. Drop the nested .git directory and remove the path from root .gitignore
-rm -rf common-core/05-webserv/.git
-# 3. Commit the finished snapshot into 42-school
-git add .gitignore README.md common-core/05-webserv
-git commit -m "feat(05): add webserv"
+cd common-core/<project>
+git add ... && git commit -m "..."
+git push              # -> standalone GitHub repo (main)
+git push vogsphere    # -> 42 Intra (master), while active
 ```
+
+### 4. Sync `42-school` pointers
+- **Manual:** Run `make sync` from repo root, then commit and push `42-school`.
+- **Automatic:** `.github/workflows/sync-submodules.yml` syncs all submodule pointers daily (and can be triggered on demand from the GitHub Actions tab or via `repository_dispatch`).
 
 </details>

@@ -1,4 +1,0 @@
-line one
-line two
-line three with a bit more text for buffer boundary testing
-last line
