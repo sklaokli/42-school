@@ -66,16 +66,50 @@ What kept me hooked wasn't just learning syntax — it was discovering whole new
 flowchart TD
     P(["Piscine · May 2024"])
 
-    subgraph CC ["Common Core · 14 / 16"]
-        R0["Rank 00 ✅ · C Fundamentals"]
-        R1["Rank 01 ✅ · I/O & Linux Admin"]
-        R2["Rank 02 ✅ · Algorithms, IPC & 2D"]
-        R3["Rank 03 ✅ · Shell & Concurrency"]
-        R4["Rank 04 ✅ · C++ OOP & 3D Graphics"]
-        R5["Rank 05 🚧 · STL, Docker & webserv"]
-        R6["Rank 06 ⏳ · ft_transcendence"]
+    subgraph CC ["42 Holy Graph · Common Core (14 / 16)"]
+        L["libft ✅"]
 
-        R0 --> R1 --> R2 --> R3 --> R4 --> R5 -.-> R6
+        GNL["get_next_line ✅"]
+        PF["ft_printf ✅"]
+        B2B["born2beroot ✅"]
+
+        SL["so_long ✅"]
+        PS["push_swap ✅"]
+        MT["minitalk ✅"]
+
+        MS["minishell ✅"]
+        PH["philosophers ✅"]
+
+        RT["miniRT ✅"]
+        C4["cpp00–04 ✅"]
+        NP["NetPractice ✅"]
+
+        C5["cpp05–09 ✅"]
+        WS["webserv 🚧"]
+        INC["Inception ✅"]
+
+        TR["ft_transcendence ⏳"]
+
+        L --> GNL & PF & B2B
+        GNL --> SL
+        PF --> PS
+        B2B --> MT
+
+        SL & PS --> MS
+        PS & MT --> PH
+
+        MS --> RT
+        MS & PH --> C4
+        PH --> NP
+
+        C4 --> C5
+        C5 --> WS
+        NP --> WS
+        NP --> INC
+
+        RT -.-> TR
+        WS -.-> TR
+        INC -.-> TR
     end
 
     subgraph OC ["Outer Core · Planned Tracks"]
@@ -85,11 +119,8 @@ flowchart TD
         T4["🎨 Graphics"]
     end
 
-    P --> R0
-    R6 -.-> T1
-    R6 -.-> T2
-    R6 -.-> T3
-    R6 -.-> T4
+    P --> L
+    TR -.-> T1 & T2 & T3 & T4
 
     classDef origin fill:#2b233d,stroke:#cba6f7,stroke-width:1.5px,color:#f5eaff
     classDef done fill:#1b2e26,stroke:#40a02b,stroke-width:1.5px,color:#e6f4ea
@@ -97,9 +128,9 @@ flowchart TD
     classDef upcoming fill:#242636,stroke:#6c7086,stroke-width:1.5px,stroke-dasharray:5 4,color:#cdd6f4
 
     class P origin
-    class R0,R1,R2,R3,R4 done
-    class R5 active
-    class R6,T1,T2,T3,T4 upcoming
+    class L,GNL,PF,B2B,SL,PS,MT,MS,PH,RT,C4,NP,C5,INC done
+    class WS active
+    class TR,T1,T2,T3,T4 upcoming
 
     style CC fill:transparent,stroke:#45475a,stroke-width:1px,stroke-dasharray:4 4
     style OC fill:transparent,stroke:#45475a,stroke-width:1px,stroke-dasharray:4 4
