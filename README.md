@@ -9,7 +9,7 @@
   <a href="#common-core">Common Core</a> ·
   <a href="#my-journey">Journey</a> ·
   <a href="#whats-next-outer-core">Outer Core</a> ·
-  <a href="#building-a-project">Workspace</a>
+  <a href="#local-workspace">Workspace</a>
 </p>
 
 My journey through the **[42 Bangkok](https://42bangkok.com)** software engineering curriculum — from zero programming background in May 2024 to building UNIX shells, 3D ray tracers, multi-container infrastructure, and an HTTP/1.1 server from scratch.
@@ -147,9 +147,9 @@ Once I wrap up Common Core (`webserv` and `ft_transcendence`), I plan to branch 
 
 *(Plus exploring data engineering / analytics along the way.)*
 
-## Building a Project
+## Local Workspace
 
-Every project lives in its own standalone GitHub repository and is indexed in [`repos.tsv`](repos.tsv). Clone this hub and pull all projects into one local workspace:
+Every project lives in its own standalone GitHub repository and is indexed in [`repos.tsv`](repos.tsv). Clone this hub and pull all projects into one local tree:
 
 ```bash
 git clone https://github.com/sklaokli/42-school.git
@@ -165,58 +165,32 @@ cd common-core/03-minishell && make
 cd common-core/05-cpp/cpp09/ex00 && make
 ```
 
-## Repo Standards & Workflow
-
 <details>
-<summary><strong>Repository Layout & Project Standard</strong></summary>
+<summary><strong>Workspace Workflow (Standalone Repos + 42 Vogsphere)</strong></summary>
 
-### Local Workspace Layout
-- `common-core/` — Local standalone clones of Common Core projects (`00-libft` through `06-ft-transcendence`), managed via `repos.tsv` and gitignored by the hub.
-- `outer-core/` — Local standalone clones of post-Common Core specialization projects.
-
-### Project Standard
-Every standalone project follows a consistent baseline:
-
-- **Internal layout:** Standard C/C++ projects use `include/`, `src/`, `lib/` (if vendored), `assets/` (if any), `tests/`, and `build/` (for `.o`, `.d`, stamps, and compiled test binaries). Native-layout exceptions: `born2beroot`, `NetPractice`, `cpp00`–`cpp09`, and `Inception` (`srcs/`, `secrets/`).
-- **Hygiene:** Clean repo root, no build artifacts (`.o`/`.a`/binaries), no `.env`/secrets, no `*.pdf` subjects, no loose scratch `main.c`.
-- **`Makefile` contract:** `all`, `clean`, `fclean`, `re` (+ `bonus` / `test` where applicable), `-Wall -Wextra -Werror` (`-std=c++98` for C++), objects compiled into `build/`, zero relink on repeated `make`, and `make fclean` leaves `git status` clean.
-- **Tests (`tests/` + `make test`):**
-  - *Structure:* Lowercase `snake_case` entry point (`tests/test_<project>.c`, `.sh`, or `.py`) with optional `tests/fixtures/`; C test runners compile into `build/test_<project>`, exit `0` on pass / non-zero on fail.
-  - *C libraries (`libft`, `ft_printf`, `get_next_line`):* 100% public function coverage + 0 Valgrind leaks/errors.
-  - *CLI / algorithms (`minitalk`, `push_swap`, `minishell`, `philosophers`):* Automated smoke tests in `tests/` + Valgrind where applicable.
-  - *GUI / OOP modules / infra:* Clean build (`-Wall -Wextra -Werror`), zero relink, and clean `fclean`.
-- **`README.md`:** Concise summary, verified build/usage commands, and overview.
+- **Sync / inspect locally:** `make init` (clone missing repos), `make pull` (fast-forward all repos), `make status` (show dirty or unpushed repos).
+- **Add a new project:** Add `path<TAB>owner/repo` to [`repos.tsv`](repos.tsv) and run `make init`.
+- **Update any project (active or finished):**
+  ```bash
+  cd common-core/<project>
+  git add ... && git commit -m "..."
+  git push              # -> standalone GitHub repo (main)
+  git push vogsphere    # -> 42 Intra (master), while active
+  ```
+- **42 Intra remote (for active projects):**
+  ```bash
+  git remote add vogsphere git@vogsphere.42bangkok.com:vogsphere/intra-uuid-...
+  git config remote.vogsphere.push refs/heads/main:refs/heads/master
+  ```
 
 </details>
 
 <details>
-<summary><strong>Workspace Workflow (Hub + Standalone Repos + 42 Vogsphere)</strong></summary>
+<summary><strong>Project Conventions</strong></summary>
 
-This repo is a clean index/hub (`README.md`, `repos.tsv`, `Makefile`, `assets/`). All 23+ projects live as independent standalone Git repositories locally under `common-core/` and `outer-core/` (gitignored by this hub).
-
-### 1. Bootstrap or sync your local workspace
-```bash
-make init         # clone any missing repos from repos.tsv via SSH
-make pull         # fast-forward pull all local standalone repos
-make status       # check hub + any dirty/unpushed standalone repos
-```
-
-### 2. Add a new project
-1. Create the standalone repo on GitHub and add its `path<TAB>owner/repo` entry to [`repos.tsv`](repos.tsv).
-2. Run `make init` to clone it into place.
-3. For active 42 Intra submissions, add the `vogsphere` remote inside that project:
-   ```bash
-   cd common-core/<project>
-   git remote add vogsphere git@vogsphere.42bangkok.com:vogsphere/intra-uuid-...
-   git config remote.vogsphere.push refs/heads/main:refs/heads/master
-   ```
-
-### 3. Update any project (active or finished)
-```bash
-cd common-core/<project>
-git add ... && git commit -m "..."
-git push              # -> standalone GitHub repo (main)
-git push vogsphere    # -> 42 Intra (master), while active
-```
+- **Layout:** Standard C/C++ repos use `include/`, `src/`, `tests/`, and `build/` (exceptions: `born2beroot`, `NetPractice`, `cpp00`–`cpp09`, `Inception`).
+- **Build:** `-Wall -Wextra -Werror` (`-std=c++98` for C++), zero relink on repeated `make`, clean `make fclean`.
+- **Quality:** 42 Norm (*Norminette*) on C projects, Valgrind leak checks, and automated `make test` runners where applicable.
+- **Hygiene:** No build artifacts, `.env`/secrets, or subject PDFs committed.
 
 </details>
