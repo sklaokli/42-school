@@ -35,6 +35,10 @@ My journey through the **[42 Bangkok](https://42bangkok.com)** software engineer
 - **[minishell](https://github.com/sklaokli/minishell)** `C` `UNIX` — POSIX-style shell built from scratch: lexer, AST parser, pipes, heredocs, redirections, signals, and built-ins.
 - **[so_long](https://github.com/sklaokli/so_long)** `C` `MLX42` — First graphical project: 2D tile rendering, sprite handling, keyboard input, and flood-fill path validation. Sparked my interest in game development.
 
+| [**miniRT**](https://github.com/sklaokli/miniRT) — 3D Ray Tracer (`garden.rt`) | [**so_long**](https://github.com/sklaokli/so_long) — 2D Tile Game (MLX42) |
+| :---: | :---: |
+| [![miniRT rendered scene](assets/minirt-preview.png)](https://github.com/sklaokli/miniRT) | [![so_long gameplay map](assets/solong-preview.png)](https://github.com/sklaokli/so_long) |
+
 ## Common Core
 
 **Status:** ⭐ `125/100` (full bonus) · ✅ passed · 🚧 in progress · ⏳ upcoming
