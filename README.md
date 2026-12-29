@@ -190,9 +190,9 @@ Every project tracked by this repo follows a consistent baseline:
 </details>
 
 <details>
-<summary><strong>Submodule Workflow (Standalone Repos + Auto-Sync)</strong></summary>
+<summary><strong>Submodule Workflow (Standalone Repos)</strong></summary>
 
-Every project lives in its own standalone GitHub repo and is tracked inside `42-school` as a Git submodule (`branch = main`). All code edits happen inside the standalone project repos; `42-school` stays in sync manually (`make sync`) or automatically via GitHub Actions (`.github/workflows/sync-submodules.yml`).
+Every project lives in its own standalone GitHub repo and is tracked inside `42-school` as a Git submodule (`branch = main`). All code edits happen inside the standalone project repos; `42-school` stays in sync via `make sync`.
 
 ### 1. First-time setup on a machine
 ```bash
@@ -220,7 +220,9 @@ git push vogsphere    # -> 42 Intra (master), while active
 ```
 
 ### 4. Sync `42-school` pointers
-- **Manual:** Run `make sync` from repo root, then commit and push `42-school`.
-- **Automatic:** `.github/workflows/sync-submodules.yml` syncs all submodule pointers daily (and can be triggered on demand from the GitHub Actions tab or via `repository_dispatch`).
+```bash
+make sync
+git commit -am "chore(submodules): sync standalone repos" && git push
+```
 
 </details>
